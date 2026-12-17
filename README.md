@@ -10,6 +10,19 @@ cp .env.example .env   # opcional: sem chaves, o app roda em modo demo local
 npm run dev
 ```
 
+## Ver o app rodando com Docker (Windows)
+
+Não precisa instalar Node.js. Só o Docker Desktop.
+
+1. Instale o **Docker Desktop** (docker.com/products/docker-desktop) e abra-o até aparecer "Engine running".
+2. Baixe o projeto: clique em **Code > Download ZIP** no GitHub e extraia, ou use `git clone https://github.com/monfredo18/Lumos-Reader.git`.
+3. Abra o **PowerShell** dentro da pasta do projeto (na pasta, Shift + botão direito > "Abrir no Terminal").
+4. Rode: `docker compose up --build` (a primeira vez demora alguns minutos).
+5. Abra **http://localhost:8080** no navegador e entre com `admin@lumos.demo` / `admin123` (ou `leitor@lumos.demo` / `leitor123`).
+6. Para parar: `Ctrl + C` no terminal, ou `docker compose down`.
+
+Sem chaves do Supabase o app roda em modo demo (dados só no navegador). Para usar o Supabase, crie um arquivo `.env` na pasta com `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` e rode `docker compose up --build` de novo.
+
 ## Configurar o Supabase
 
 1. Crie um projeto em supabase.com e preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` no `.env`.
