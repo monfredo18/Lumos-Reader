@@ -3,7 +3,11 @@ import AppShell from '@/components/layout/AppShell';
 import LoginPage from '@/features/auth/LoginPage';
 import { RequireAdmin, RequireAuth } from '@/features/auth/guards';
 import ProfilePage from '@/features/profile/ProfilePage';
-import { AddBookPage, CollectionsPage, LibraryPage, NotesPage, ReadingNowPage, StatsPage } from './pages';
+import AddBookPage from '@/features/library/AddBookPage';
+import LibraryPage from '@/features/library/LibraryPage';
+import CollectionsPage from '@/features/collections/CollectionsPage';
+import StatsPage from '@/features/stats/StatsPage';
+import { NotesPage, ReaderPage, ReadingNowPage } from './pages';
 
 export default function App() {
   return (
@@ -16,6 +20,7 @@ export default function App() {
           <Route path="/notas" element={<NotesPage />} />
           <Route path="/colecoes" element={<CollectionsPage />} />
           <Route path="/estatisticas" element={<StatsPage />} />
+          <Route path="/livro/:id" element={<ReaderPage />} />
           <Route path="/perfil" element={<ProfilePage />} />
           <Route element={<RequireAdmin />}>
             <Route path="/livros/novo" element={<AddBookPage />} />

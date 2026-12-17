@@ -1,4 +1,7 @@
-import { useAuth } from '@/features/auth/AuthProvider';
+import { Link } from 'react-router-dom';
+import { BookCover } from '@/features/library/BookCover';
+import { useLibrary } from '@/features/library/LibraryProvider';
+import { pct } from '@/features/library/format';
 
 function Stub({ title, text }: { title: string; text: string }) {
   return (
@@ -9,12 +12,24 @@ function Stub({ title, text }: { title: string; text: string }) {
   );
 }
 
-export function LibraryPage() {
-  const { profile } = useAuth();
-  return <Stub title={`Olá, ${profile?.display_name}`} text="Sua biblioteca aparecerá aqui. Esta tela é construída na Etapa 3." />;
+export function ReadingNowPage() {
+  const { books, states } = useLibrary();
+  const reading = books.filter((b) => states.get(b.id)?.status === 'lendo');
+  return (
+    <section className="mx-auto max-w-4xl space-y-4">
+      <h1 className="font-serif text-2xl font-semibold">Lendo Agora</h1>
+      {reading.length === 0 && <p className="card p-6 text-muted">Você não está lendo nenhum livro no momento. Abra um livro na biblioteca para começar.</p>}
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        {reading.map((b) => (
+          <Link key={b.id} to={`/livro/${b.id}`} className="space-y-1">
+            <BookCover book={b} />
+            <p className="truncate text-sm font-medium">{b.title}</p>
+            <p className="text-xs text-muted">{pct(states.get(b.id)!.progress_percent)}</p>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
 }
-export const ReadingNowPage = () => <Stub title="Lendo Agora" text="O leitor é construído na Etapa 4." />;
 export const NotesPage = () => <Stub title="Notas e Grifos" text="Seus grifos e notas aparecerão aqui (Etapa 4)." />;
-export const CollectionsPage = () => <Stub title="Coleções" text="As coleções são construídas na Etapa 3." />;
-export const StatsPage = () => <Stub title="Estatísticas" text="As estatísticas são construídas na Etapa 3." />;
-export const AddBookPage = () => <Stub title="Adicionar Livro" text="Upload de EPUB e PDF exclusivo para administradores (Etapa 3)." />;
+export const ReaderPage = () => <Stub title="Leitor" text="O leitor é construído na Etapa 4." />;
