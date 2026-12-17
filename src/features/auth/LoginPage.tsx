@@ -48,9 +48,9 @@ export default function LoginPage() {
           <input className={field} type="password" value={password} onChange={(e) => setPassword(e.target.value)}
             autoComplete={creating ? 'new-password' : 'current-password'} minLength={6} required />
         </label>
-        {error && <p role="alert" className="text-sm text-accent">{error}</p>}
+        {error && <p role="alert" className="text-sm text-accent-text">{error}</p>}
         <button className="btn btn-primary w-full" disabled={busy}>{busy ? 'Aguarde…' : creating ? 'Criar conta' : 'Entrar'}</button>
-        <button type="button" className="w-full text-sm text-accent underline" onClick={() => { setCreating(!creating); setError(''); }}>
+        <button type="button" className="w-full text-sm text-accent-text underline" onClick={() => { setCreating(!creating); setError(''); }}>
           {creating ? 'Já tenho conta' : 'Criar uma conta de leitor'}
         </button>
       </form>

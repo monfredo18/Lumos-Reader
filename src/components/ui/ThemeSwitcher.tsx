@@ -16,7 +16,7 @@ export function ThemeSwitcher() {
         <button key={id} role="radio" aria-checked={theme === id} aria-label={label} title={label}
           onClick={() => setTheme(id)}
           className={`flex h-9 w-9 items-center justify-center rounded-lg transition-colors ${
-            theme === id ? 'bg-accent text-accent-contrast' : 'text-muted hover:bg-surface-2'}`}>
+            theme === id ? 'bg-accent-btn text-accent-contrast' : 'text-muted hover:bg-surface-2'}`}>
           <Icon size={18} />
         </button>
       ))}

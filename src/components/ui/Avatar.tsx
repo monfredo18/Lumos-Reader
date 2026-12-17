@@ -9,7 +9,7 @@ export function Avatar({ name, src, size = 36 }: AvatarProps) {
     <img src={src} alt="" style={style} className="shrink-0 rounded-full object-cover" />
   ) : (
     <span aria-hidden="true" style={style}
-      className="inline-flex shrink-0 items-center justify-center rounded-full bg-accent-soft font-semibold text-accent">
+      className="inline-flex shrink-0 items-center justify-center rounded-full bg-accent-soft font-semibold text-accent-text">
       {initials(name)}
     </span>
   );

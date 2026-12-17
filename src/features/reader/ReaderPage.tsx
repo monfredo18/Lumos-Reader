@@ -106,13 +106,13 @@ export default function ReaderPage() {
   const set = (p: Partial<ReaderSettings>) => setSettings((s) => ({ ...s, ...p }));
   const themeKey = useMemo(() => `${theme}-${settings.family}`, [theme, settings.family]);
 
-  if (!loading && !book) return <div className="fixed inset-0 z-30 bg-bg p-8"><p>Livro não encontrado.</p><Link className="text-accent underline" to="/biblioteca">Voltar para a biblioteca</Link></div>;
+  if (!loading && !book) return <div className="fixed inset-0 z-50 bg-bg p-8"><p>Livro não encontrado.</p><Link className="text-accent-text underline" to="/biblioteca">Voltar para a biblioteca</Link></div>;
 
   const btn = 'flex h-11 w-11 items-center justify-center rounded-xl text-text hover:bg-surface-2';
-  const chip = (on: boolean) => `min-h-[40px] flex-1 rounded-lg border px-3 text-sm ${on ? 'border-accent bg-accent text-accent-contrast' : 'border-border bg-surface'}`;
+  const chip = (on: boolean) => `min-h-[40px] flex-1 rounded-lg border px-3 text-sm ${on ? 'border-accent bg-accent-btn text-accent-contrast' : 'border-border bg-surface'}`;
 
   return (
-    <div className="fixed inset-0 z-30 flex flex-col" style={{ background: 'var(--reader-bg)' }}>
+    <div className="fixed inset-0 z-50 flex flex-col" style={{ background: 'var(--reader-bg)' }}>
       <header className="flex items-center gap-1 border-b border-border bg-surface px-2">
         <Link to="/biblioteca" className="flex min-h-[44px] items-center gap-1 rounded-xl px-2 text-sm text-muted hover:bg-surface-2" aria-label="Voltar para Biblioteca">
           <ArrowLeft size={18} /><span className="hidden sm:inline">Voltar para Biblioteca</span>
@@ -163,7 +163,7 @@ export default function ReaderPage() {
                 ))}</ul>
               ))}
               {panel === 'notes' && (highlights.length === 0 ? <p className="text-sm text-muted">Selecione um trecho do texto para grifar ou anotar.</p> : highlights.map((h) => (
-                <article key={h.id} className="rounded-xl border border-border p-3 text-sm" style={focusId === h.id ? { borderColor: 'var(--accent)' } : undefined}>
+                <article key={h.id} className="rounded-xl border border-border p-3 text-sm" style={focusId === h.id ? { borderColor: 'var(--accent-edge)' } : undefined}>
                   <p className="rounded px-1" style={{ background: `var(--hl-${h.color})` }}>{h.text}</p>
                   <textarea defaultValue={h.note ?? ''} rows={2} placeholder="Adicionar nota" aria-label="Nota do grifo"
                     onBlur={(e) => { if (e.target.value !== (h.note ?? '')) { void updateHighlight(h.id, { note: e.target.value || null }); setHighlights((l) => l.map((x) => x.id === h.id ? { ...x, note: e.target.value || null } : x)); } }}

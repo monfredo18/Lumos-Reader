@@ -61,7 +61,7 @@ export default function AddBookPage() {
     <form onSubmit={submit} className="mx-auto max-w-2xl space-y-5">
       <h1 className="font-serif text-2xl font-semibold">Adicionar Livro</h1>
       <label className="card flex cursor-pointer flex-col items-center gap-2 border-dashed p-8 text-center">
-        <FileUp className="text-accent" />
+        <FileUp className="text-accent-text" />
         <span className="font-medium">{file ? file.name : 'Escolher arquivo .epub ou .pdf'}</span>
         <span className="text-xs text-muted">Até 100 MB</span>
         <input type="file" accept=".epub,.pdf,application/epub+zip,application/pdf" className="sr-only"
@@ -72,7 +72,7 @@ export default function AddBookPage() {
           <div>
             {coverPreview ? <img src={coverPreview} alt="Prévia da capa" className="aspect-[2/3] w-full rounded-lg object-cover" />
               : <div className="flex aspect-[2/3] items-center justify-center rounded-lg bg-accent-soft p-2 text-center text-xs text-muted">Sem capa</div>}
-            <label className="mt-2 block text-xs text-accent underline">Trocar capa
+            <label className="mt-2 block text-xs text-accent-text underline">Trocar capa
               <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(e) => pickCover(e.target.files?.[0])} />
             </label>
           </div>

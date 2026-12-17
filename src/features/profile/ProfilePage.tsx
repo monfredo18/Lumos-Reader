@@ -60,7 +60,7 @@ export default function ProfilePage() {
             className="mt-1 min-h-[44px] w-full rounded-xl border border-border bg-surface px-3 font-normal" />
         </label>
         <div className="flex items-center justify-between gap-3">
-          <span className="rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">
+          <span className="rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent-text">
             {isAdmin ? 'Administrador' : 'Leitor'}
           </span>
           <button className="btn btn-primary" disabled={busy || name.trim() === profile.display_name}>Salvar nome</button>

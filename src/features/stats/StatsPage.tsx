@@ -19,15 +19,15 @@ export default function StatsPage() {
       <div className="grid gap-3 sm:grid-cols-2">
         {items.map(({ Icon, label, value }) => (
           <div key={label} className="card flex items-center gap-4 p-5">
-            <Icon className="text-accent" />
+            <Icon className="text-accent-text" />
             <div><p className="text-xl font-semibold">{value}</p><p className="text-sm text-muted">{label}</p></div>
           </div>
         ))}
       </div>
       <div className="card p-5">
         <p className="mb-2 text-sm font-medium">Progresso geral</p>
-        <div className="h-3 overflow-hidden rounded-full bg-border" role="progressbar" aria-valuenow={Math.round(overall)} aria-valuemin={0} aria-valuemax={100}>
-          <div className="h-full bg-accent" style={{ width: `${overall}%` }} />
+        <div className="h-3 overflow-hidden rounded-full bg-track" role="progressbar" aria-valuenow={Math.round(overall)} aria-valuemin={0} aria-valuemax={100}>
+          <div className="h-full bg-accent-fill" style={{ width: `${overall}%` }} />
         </div>
       </div>
     </div>

@@ -33,10 +33,24 @@ Claro, Escuro (somente cinzas + marrom escuro) e Kindle (E-Ink). Tokens em `src/
 
 - [x] Etapa 1: design system, logo, PWA, SQL/RLS
 - [x] Etapa 2: autenticação, perfil e papéis
-- [ ] Etapa 3: biblioteca, coleções, estatísticas, upload admin
-- [ ] Etapa 4: leitor, bolinha marcadora, grifos
-- [ ] Etapa 5: offline, responsividade, testes finais
+- [x] Etapa 3: biblioteca, coleções, estatísticas, upload admin
+- [x] Etapa 4: leitor, bolinha marcadora, grifos
+- [x] Etapa 5: offline, responsividade, testes finais
 
 ## Modo demo
 
 Sem chaves do Supabase, o app usa contas locais (somente para testes): `admin@lumos.demo` / `admin123` e `leitor@lumos.demo` / `leitor123`.
+
+## Offline e PWA
+
+O service worker faz cache do app, e os livros abertos ficam no IndexedDB (Dexie), assim como o marcador e o progresso. Sem internet, a biblioteca e os livros já carregados continuam abertos; o marcador é sincronizado quando a conexão volta. Para instalar: `npm run build && npm run preview` e use "Instalar app" no navegador.
+
+## Preview sem servidor
+
+Para publicar a preview em um host estático use `VITE_BASE=./ VITE_ROUTER=memory VITE_NO_PWA=1 npm run build`. Para subir em um subcaminho (ex.: GitHub Pages) use `VITE_BASE=/Lumos-Reader/ npm run build`.
+
+## Limitações conhecidas
+
+- Em 2 páginas no EPUB há uma única bolinha, que marca o início do par de páginas; no PDF cada página tem a sua.
+- Grifos em PDF ficam salvos e listados (com "Ir ao trecho"), mas não são pintados sobre a página.
+- Tamanho máximo de livro: 100 MB.

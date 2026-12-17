@@ -9,8 +9,8 @@ export function BookmarkDot({ marked, onClick, className = '' }: Props) {
       className={`group flex h-11 w-11 items-center justify-center ${className}`}>
       <span className="block h-5 w-5 rounded-full border-2 transition-colors"
         style={{
-          borderColor: marked ? 'var(--accent)' : 'var(--text-muted)',
-          background: marked ? 'var(--accent)' : 'transparent',
+          borderColor: marked ? 'var(--accent-edge)' : 'var(--text-muted)',
+          background: marked ? 'var(--accent-fill)' : 'transparent',
           boxShadow: marked ? '0 0 0 3px var(--accent-soft)' : undefined,
         }} />
     </button>

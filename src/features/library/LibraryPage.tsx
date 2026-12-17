@@ -67,10 +67,10 @@ export default function LibraryPage() {
         <section aria-label="Continuar lendo" className="card flex gap-4 bg-accent-soft p-4 md:p-6">
           <div className="w-24 shrink-0 md:w-32"><BookCover book={current} /></div>
           <div className="flex min-w-0 flex-1 flex-col justify-center gap-2">
-            <p className="text-sm font-medium text-accent">Continuar lendo</p>
+            <p className="text-sm font-medium text-accent-text">Continuar lendo</p>
             <h2 className="truncate font-serif text-xl font-semibold">{current.title}</h2>
             <p className="truncate text-muted">{current.author}</p>
-            <div className="h-2 overflow-hidden rounded-full bg-border"><div className="h-full bg-accent" style={{ width: `${states.get(current.id)!.progress_percent}%` }} /></div>
+            <div className="h-2 overflow-hidden rounded-full bg-track"><div className="h-full bg-accent-fill" style={{ width: `${states.get(current.id)!.progress_percent}%` }} /></div>
             <p className="text-sm text-muted">{pct(states.get(current.id)!.progress_percent)} concluído</p>
             <Link to={`/livro/${current.id}`} className="btn btn-primary w-full sm:w-fit">Continuar leitura</Link>
           </div>
@@ -78,15 +78,15 @@ export default function LibraryPage() {
       )}
 
       <section aria-label="Resumo de leitura" className="grid grid-cols-2 gap-3">
-        <div className="card flex items-center gap-3 p-4"><Flame className="text-accent" /><div><p className="text-lg font-semibold">{summary.streak}</p><p className="text-xs text-muted">dias seguidos</p></div></div>
-        <div className="card flex items-center gap-3 p-4"><Clock className="text-accent" /><div><p className="text-lg font-semibold">{formatDuration(summary.totalSeconds)}</p><p className="text-xs text-muted">tempo lido</p></div></div>
+        <div className="card flex items-center gap-3 p-4"><Flame className="text-accent-text" /><div><p className="text-lg font-semibold">{summary.streak}</p><p className="text-xs text-muted">dias seguidos</p></div></div>
+        <div className="card flex items-center gap-3 p-4"><Clock className="text-accent-text" /><div><p className="text-lg font-semibold">{formatDuration(summary.totalSeconds)}</p><p className="text-xs text-muted">tempo lido</p></div></div>
       </section>
 
       <section className="space-y-4">
         <div className="flex flex-wrap items-center gap-2">
           {FILTERS.map((f) => (
             <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}
-              className={`min-h-[40px] rounded-full border px-4 text-sm ${filter === f ? 'border-accent bg-accent text-accent-contrast' : 'border-border bg-surface'}`}>{f}</button>
+              className={`min-h-[40px] rounded-full border px-4 text-sm ${filter === f ? 'border-accent bg-accent-btn text-accent-contrast' : 'border-border bg-surface'}`}>{f}</button>
           ))}
           {collections.length > 0 && (
             <select aria-label="Filtrar por coleção" value={collectionId} onChange={(e) => setCollectionId(e.target.value)}
@@ -95,7 +95,7 @@ export default function LibraryPage() {
               {collections.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
           )}
-          {q && <button className="text-sm text-accent underline" onClick={() => setParams({})}>Limpar busca “{q}”</button>}
+          {q && <button className="text-sm text-accent-text underline" onClick={() => setParams({})}>Limpar busca “{q}”</button>}
         </div>
 
         {visible.length > 0 ? (

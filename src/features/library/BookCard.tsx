@@ -18,8 +18,8 @@ export function BookCard({ book, state, isAdmin, onFavorite, onEdit, onDelete }:
         <h3 className="truncate text-sm font-semibold" title={book.title}>{book.title}</h3>
         <p className="truncate text-xs text-muted">{book.author || 'Autor desconhecido'}</p>
         <div className="mt-1 flex items-center gap-2" aria-label={`Progresso ${pct(progress)}`}>
-          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-border">
-            <div className="h-full bg-accent" style={{ width: `${progress}%` }} />
+          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-track">
+            <div className="h-full bg-accent-fill" style={{ width: `${progress}%` }} />
           </div>
           <span className="text-xs text-muted">{pct(progress)}</span>
         </div>
@@ -27,7 +27,7 @@ export function BookCard({ book, state, isAdmin, onFavorite, onEdit, onDelete }:
       <div className="absolute right-1 top-1 flex flex-col gap-1">
         <button onClick={onFavorite} aria-pressed={state?.is_favorite ?? false}
           aria-label={state?.is_favorite ? 'Remover dos favoritos' : 'Favoritar'}
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-surface/90 text-accent shadow-card">
+          className="flex h-9 w-9 items-center justify-center rounded-full bg-surface/90 text-accent-text shadow-card">
           <Heart size={16} fill={state?.is_favorite ? 'currentColor' : 'none'} />
         </button>
         {isAdmin && (

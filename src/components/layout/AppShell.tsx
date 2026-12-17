@@ -24,7 +24,7 @@ const MOBILE_NAV = [
 
 const linkCls = ({ isActive }: { isActive: boolean }) =>
   `flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors ${
-    isActive ? 'bg-accent-soft text-accent' : 'text-text hover:bg-surface-2'}`;
+    isActive ? 'bg-accent-soft text-accent-text' : 'text-text hover:bg-surface-2'}`;
 
 export default function AppShell() {
   const { profile, isAdmin } = useAuth();
@@ -88,7 +88,7 @@ export default function AppShell() {
       <nav aria-label="Navegação" className="fixed inset-x-0 bottom-0 z-40 flex border-t border-border bg-surface md:hidden">
         {MOBILE_NAV.map(({ to, label, Icon }) => (
           <NavLink key={to} to={to}
-            className={({ isActive }) => `flex min-h-[56px] flex-1 flex-col items-center justify-center gap-1 text-xs ${isActive ? 'text-accent' : 'text-muted'}`}>
+            className={({ isActive }) => `flex min-h-[56px] flex-1 flex-col items-center justify-center gap-1 text-xs ${isActive ? 'text-accent-text' : 'text-muted'}`}>
             <Icon size={22} />{label}
           </NavLink>
         ))}
