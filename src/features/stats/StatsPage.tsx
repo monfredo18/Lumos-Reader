@@ -27,7 +27,7 @@ export default function StatsPage() {
       <div className="card p-5">
         <p className="mb-2 text-sm font-medium">Progresso geral</p>
         <div className="h-3 overflow-hidden rounded-full bg-track" role="progressbar" aria-valuenow={Math.round(overall)} aria-valuemin={0} aria-valuemax={100}>
-          <div className="h-full bg-accent-fill" style={{ width: `${overall}%` }} />
+          <div className="h-full bg-progress" style={{ width: `${overall}%` }} />
         </div>
       </div>
     </div>

@@ -70,7 +70,7 @@ export default function LibraryPage() {
             <p className="text-sm font-medium text-accent-text">Continuar lendo</p>
             <h2 className="truncate font-serif text-xl font-semibold">{current.title}</h2>
             <p className="truncate text-muted">{current.author}</p>
-            <div className="h-2 overflow-hidden rounded-full bg-track"><div className="h-full bg-accent-fill" style={{ width: `${states.get(current.id)!.progress_percent}%` }} /></div>
+            <div className="h-2 overflow-hidden rounded-full bg-track"><div className="h-full bg-progress" style={{ width: `${states.get(current.id)!.progress_percent}%` }} /></div>
             <p className="text-sm text-muted">{pct(states.get(current.id)!.progress_percent)} concluído</p>
             <Link to={`/livro/${current.id}`} className="btn btn-primary w-full sm:w-fit">Continuar leitura</Link>
           </div>
