@@ -1,22 +1,28 @@
-import { Logo } from '@/components/brand/Logo';
-import { ThemeSwitcher } from '@/components/ui/ThemeSwitcher';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import AppShell from '@/components/layout/AppShell';
+import LoginPage from '@/features/auth/LoginPage';
+import { RequireAdmin, RequireAuth } from '@/features/auth/guards';
+import ProfilePage from '@/features/profile/ProfilePage';
+import { AddBookPage, CollectionsPage, LibraryPage, NotesPage, ReadingNowPage, StatsPage } from './pages';
 
-/** Placeholder da Etapa 1: mostra o design system. As telas reais entram nas próximas etapas. */
 export default function App() {
   return (
-    <main className="mx-auto max-w-3xl p-6">
-      <header className="flex items-center justify-between">
-        <Logo />
-        <ThemeSwitcher />
-      </header>
-      <section className="card mt-8 p-6">
-        <h1 className="font-serif text-2xl font-semibold">Design system</h1>
-        <p className="mt-2 text-muted">Alterne entre os temas Claro, Escuro e Kindle no seletor acima.</p>
-        <div className="mt-4 flex gap-3">
-          <button className="btn btn-primary">Continuar leitura</button>
-          <button className="btn btn-ghost">Secundário</button>
-        </div>
-      </section>
-    </main>
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route element={<RequireAuth />}>
+        <Route element={<AppShell />}>
+          <Route path="/biblioteca" element={<LibraryPage />} />
+          <Route path="/lendo" element={<ReadingNowPage />} />
+          <Route path="/notas" element={<NotesPage />} />
+          <Route path="/colecoes" element={<CollectionsPage />} />
+          <Route path="/estatisticas" element={<StatsPage />} />
+          <Route path="/perfil" element={<ProfilePage />} />
+          <Route element={<RequireAdmin />}>
+            <Route path="/livros/novo" element={<AddBookPage />} />
+          </Route>
+        </Route>
+      </Route>
+      <Route path="*" element={<Navigate to="/biblioteca" replace />} />
+    </Routes>
   );
 }

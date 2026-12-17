@@ -32,7 +32,11 @@ Claro, Escuro (somente cinzas + marrom escuro) e Kindle (E-Ink). Tokens em `src/
 ## Andamento
 
 - [x] Etapa 1: design system, logo, PWA, SQL/RLS
-- [ ] Etapa 2: autenticação, perfil e papéis
+- [x] Etapa 2: autenticação, perfil e papéis
 - [ ] Etapa 3: biblioteca, coleções, estatísticas, upload admin
 - [ ] Etapa 4: leitor, bolinha marcadora, grifos
 - [ ] Etapa 5: offline, responsividade, testes finais
+
+## Modo demo
+
+Sem chaves do Supabase, o app usa contas locais (somente para testes): `admin@lumos.demo` / `admin123` e `leitor@lumos.demo` / `leitor123`.
