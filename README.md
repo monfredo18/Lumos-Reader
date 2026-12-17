@@ -1,5 +1,38 @@
 # Lumos Reader
 
-Seja bem-vindo ao **Lumos Reader**! ✨
+Leitor pessoal de **EPUB** e **PDF** (web responsivo + PWA), inspirado na experiência do Kindle, com marcador de página único por livro.
 
-Que bom ter você por aqui. Fique à vontade para explorar, acompanhar e contribuir com o projeto.
+## Como rodar
+
+```bash
+npm install
+cp .env.example .env   # opcional: sem chaves, o app roda em modo demo local
+npm run dev
+```
+
+## Configurar o Supabase
+
+1. Crie um projeto em supabase.com e preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` no `.env`.
+2. No SQL Editor, execute `supabase/schema.sql` e depois `supabase/policies.sql`.
+3. Cadastre-se no app. Todo novo usuário é `leitor`. Para definir o primeiro **admin**, execute no SQL Editor:
+   ```sql
+   update public.profiles set role = 'admin'
+   where id = (select id from auth.users where email = 'seu@email.com');
+   ```
+   O papel só pode ser alterado por SQL/service role; o próprio usuário não consegue se promover.
+
+## Temas
+
+Claro, Escuro (somente cinzas + marrom escuro) e Kindle (E-Ink). Tokens em `src/styles/themes.css`.
+
+## Estrutura
+
+`src/app` · `src/styles` · `src/components/{ui,layout,brand}` · `src/features/*` · `src/lib` · `src/types` · `supabase/`
+
+## Andamento
+
+- [x] Etapa 1: design system, logo, PWA, SQL/RLS
+- [ ] Etapa 2: autenticação, perfil e papéis
+- [ ] Etapa 3: biblioteca, coleções, estatísticas, upload admin
+- [ ] Etapa 4: leitor, bolinha marcadora, grifos
+- [ ] Etapa 5: offline, responsividade, testes finais
