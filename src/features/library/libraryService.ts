@@ -145,14 +145,22 @@ export function emptyState(userId: string, bookId: string): ReadingState {
   };
 }
 
-/** Grava localmente (sempre) e envia ao Supabase (melhor esforço, para funcionar offline). */
-export async function saveState(userId: string, bookId: string, patch: Partial<ReadingState>): Promise<ReadingState> {
-  const cur = (await db.states.get([userId, bookId])) ?? emptyState(userId, bookId);
-  const next: ReadingState = { ...cur, ...patch, user_id: userId, book_id: bookId, last_read_at: new Date().toISOString() };
-  next.status = patch.status ?? statusFor(next.progress_percent);
-  await db.states.put(next);
-  if (supabase) await supabase.from('reading_state').upsert(next, { onConflict: 'user_id,book_id' }).then(() => undefined, () => undefined);
-  return next;
+let saveChain: Promise<unknown> = Promise.resolve();
+
+/** Grava localmente (sempre) e envia ao Supabase (melhor esforço, para funcionar offline).
+ *  As gravações são enfileiradas para que progresso e marcador nunca sobrescrevam um ao outro. */
+export function saveState(userId: string, bookId: string, patch: Partial<ReadingState>): Promise<ReadingState> {
+  const run = async (): Promise<ReadingState> => {
+    const cur = (await db.states.get([userId, bookId])) ?? emptyState(userId, bookId);
+    const next: ReadingState = { ...cur, ...patch, user_id: userId, book_id: bookId, last_read_at: new Date().toISOString() };
+    next.status = patch.status ?? statusFor(next.progress_percent);
+    await db.states.put(next);
+    if (supabase) await supabase.from('reading_state').upsert(next, { onConflict: 'user_id,book_id' }).then(() => undefined, () => undefined);
+    return next;
+  };
+  const result = saveChain.then(run, run);
+  saveChain = result.catch(() => undefined);
+  return result;
 }
 
 /* ------------------------------ Coleções ------------------------------ */

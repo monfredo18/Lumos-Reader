@@ -7,7 +7,9 @@ import AddBookPage from '@/features/library/AddBookPage';
 import LibraryPage from '@/features/library/LibraryPage';
 import CollectionsPage from '@/features/collections/CollectionsPage';
 import StatsPage from '@/features/stats/StatsPage';
-import { NotesPage, ReaderPage, ReadingNowPage } from './pages';
+import ReaderPage from '@/features/reader/ReaderPage';
+import NotesPage from '@/features/notes/NotesPage';
+import ReadingNowPage from '@/features/library/ReadingNowPage';
 
 export default function App() {
   return (

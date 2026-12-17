@@ -1,18 +1,9 @@
 import { Link } from 'react-router-dom';
-import { BookCover } from '@/features/library/BookCover';
-import { useLibrary } from '@/features/library/LibraryProvider';
-import { pct } from '@/features/library/format';
+import { BookCover } from './BookCover';
+import { useLibrary } from './LibraryProvider';
+import { pct } from './format';
 
-function Stub({ title, text }: { title: string; text: string }) {
-  return (
-    <section className="mx-auto max-w-2xl">
-      <h1 className="font-serif text-2xl font-semibold">{title}</h1>
-      <p className="card mt-4 p-6 text-muted">{text}</p>
-    </section>
-  );
-}
-
-export function ReadingNowPage() {
+export default function ReadingNowPage() {
   const { books, states } = useLibrary();
   const reading = books.filter((b) => states.get(b.id)?.status === 'lendo');
   return (
@@ -31,5 +22,3 @@ export function ReadingNowPage() {
     </section>
   );
 }
-export const NotesPage = () => <Stub title="Notas e Grifos" text="Seus grifos e notas aparecerão aqui (Etapa 4)." />;
-export const ReaderPage = () => <Stub title="Leitor" text="O leitor é construído na Etapa 4." />;
