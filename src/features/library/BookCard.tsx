@@ -27,7 +27,7 @@ export function BookCard({ book, state, isAdmin, onFavorite, onEdit, onDelete }:
       <div className="absolute right-1 top-1 flex flex-col gap-1">
         <button onClick={onFavorite} aria-pressed={state?.is_favorite ?? false}
           aria-label={state?.is_favorite ? 'Remover dos favoritos' : 'Favoritar'}
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-surface/90 shadow-card" style={{ color: state?.is_favorite ? 'var(--progress)' : 'var(--accent-text)' }}>
+          className="flex h-9 w-9 items-center justify-center rounded-full bg-surface/90 text-accent-text shadow-card">
           <Heart size={16} fill={state?.is_favorite ? 'currentColor' : 'none'} />
         </button>
         {isAdmin && (
