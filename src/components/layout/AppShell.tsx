@@ -31,6 +31,7 @@ const linkCls = ({ isActive }: { isActive: boolean }) =>
 export default function AppShell() {
   const { profile, isAdmin } = useAuth();
   const { pathname } = useLocation();
+  const [searchOpen, setSearchOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem('lumos.sidebar') === '1');
 
   function toggle() {
@@ -67,10 +68,10 @@ export default function AppShell() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex items-center gap-3 border-b border-border bg-surface px-4 py-2">
-          <span className="md:hidden"><Logo size={24} /></span>
-          <div className="ml-auto flex items-center gap-3">
-            <span className="order-2 md:order-1"><ExpandingSearch /></span>
-            <span className="order-1 md:order-2"><ThemeSwitcher /></span>
+          <span className="shrink-0 md:hidden"><Logo size={24} showName={!searchOpen} /></span>
+          <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-3">
+            <span className="order-1 flex min-w-0 flex-1 justify-end md:flex-none"><ExpandingSearch onOpenChange={setSearchOpen} /></span>
+            <span className="order-2 shrink-0"><ThemeSwitcher /></span>
             <NavLink to="/perfil" className="order-3 hidden items-center gap-2 rounded-xl p-1 pr-3 hover:bg-surface-2 md:flex" aria-label="Meu perfil">
               <Avatar name={profile.display_name} src={profile.avatar_url} />
               <span className="max-w-[140px] truncate text-sm font-medium">{profile.display_name}</span>
