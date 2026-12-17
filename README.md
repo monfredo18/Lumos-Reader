@@ -23,6 +23,16 @@ Não precisa instalar Node.js. Só o Docker Desktop.
 
 Sem chaves do Supabase o app roda em modo demo (dados só no navegador). Para usar o Supabase, crie um arquivo `.env` na pasta com `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` e rode `docker compose up --build` de novo.
 
+## Link permanente (GitHub Pages)
+
+O workflow `.github/workflows/pages.yml` publica o app a cada push na `master`. Ative uma vez:
+
+1. No GitHub, abra o repositório > **Settings > Pages**.
+2. Em **Source**, escolha **GitHub Actions**.
+3. Em **Actions**, rode "Preview (GitHub Pages)" ou faça um novo push. O link fica em `https://monfredo18.github.io/Lumos-Reader/`.
+
+Para usar o Supabase no link publicado, cadastre `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` em **Settings > Secrets and variables > Actions**. Sem eles, o link roda em modo demo.
+
 ## Configurar o Supabase
 
 1. Crie um projeto em supabase.com e preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` no `.env`.
@@ -65,5 +75,5 @@ Para publicar a preview em um host estático use `VITE_BASE=./ VITE_ROUTER=memor
 ## Limitações conhecidas
 
 - Em 2 páginas no EPUB há uma única bolinha, que marca o início do par de páginas; no PDF cada página tem a sua.
-- Grifos em PDF ficam salvos e listados (com "Ir ao trecho"), mas não são pintados sobre a página.
+- Grifos em PDF são pintados sobre a página; ao tocar no trecho grifado, use o painel de notas para editar.
 - Tamanho máximo de livro: 100 MB.

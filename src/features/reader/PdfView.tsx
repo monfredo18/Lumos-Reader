@@ -4,6 +4,8 @@ import type { PDFDocumentProxy } from 'pdfjs-dist';
 import 'pdfjs-dist/web/pdf_viewer.css';
 import '@/features/library/bookMeta'; // configura o worker do pdf.js
 import { BookmarkDot } from './BookmarkDot';
+import { buildPdfRange, isPdfRange, parsePdfRange, type PdfRect } from './pdfRange';
+import type { Highlight } from '@/types';
 import type { TocItem, ViewHandle, ViewProps } from './types';
 
 type OutlineNode = { title: string; dest: string | unknown[] | null; items?: OutlineNode[] };
@@ -25,9 +27,9 @@ async function buildToc(pdf: PDFDocumentProxy): Promise<TocItem[]> {
   return out;
 }
 
-function PageCanvas({ pdf, num, width, height, zoom, dark, marked, onToggle, onReady }: {
+function PageCanvas({ pdf, num, width, height, zoom, dark, marked, onToggle, onReady, highlights }: {
   pdf: PDFDocumentProxy; num: number; width: number; height: number; zoom: number; dark: boolean;
-  marked: boolean; onToggle: () => void; onReady: () => void;
+  marked: boolean; onToggle: () => void; onReady: () => void; highlights: Highlight[];
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const text = useRef<HTMLDivElement>(null);
@@ -62,6 +64,14 @@ function PageCanvas({ pdf, num, width, height, zoom, dark, marked, onToggle, onR
     <div ref={wrap} data-page={num} className="relative shrink-0 shadow-card">
       <canvas ref={canvas} aria-label={`Página ${num}`}
         style={{ filter: dark ? 'invert(0.88) grayscale(1)' : undefined, mixBlendMode: dark ? undefined : 'multiply' }} />
+      {/* Grifos pintados sobre a página (retângulos normalizados 0 a 1) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        {highlights.flatMap((h) => parsePdfRange(h.cfi_range).rects.map((r, i) => (
+          <span key={`${h.id}-${i}`} className="absolute rounded-sm"
+            style={{ left: `${r.x * 100}%`, top: `${r.y * 100}%`, width: `${r.w * 100}%`, height: `${r.h * 100}%`,
+              background: `var(--hl-${h.color})`, mixBlendMode: 'multiply', opacity: 0.8 }} />
+        )))}
+      </div>
       <div ref={text} className="textLayer" />
       <BookmarkDot marked={marked} onClick={onToggle} className="absolute right-0 top-0 z-10" />
     </div>
@@ -130,7 +140,12 @@ export const PdfView = forwardRef<ViewHandle, ViewProps>(function PdfView(props,
     const node = sel.anchorNode instanceof Element ? sel.anchorNode : sel.anchorNode?.parentElement;
     const pg = node?.closest('[data-page]')?.getAttribute('data-page');
     const r = sel.getRangeAt(0).getBoundingClientRect();
-    props.onSelect({ text, range: `pdf:${pg ?? left}`, chapter: chapterFor(Number(pg ?? left)), x: r.left + r.width / 2, y: r.top, clear: () => sel.removeAllRanges() });
+    const pageEl = node?.closest('[data-page]') as HTMLElement | null;
+    const pbox = pageEl?.getBoundingClientRect();
+    const rects: PdfRect[] = pbox ? Array.from(sel.getRangeAt(0).getClientRects())
+      .filter((c) => c.width > 1 && c.height > 1 && c.left >= pbox.left - 1 && c.right <= pbox.right + 1 && c.top >= pbox.top - 1 && c.bottom <= pbox.bottom + 1)
+      .map((c) => ({ x: (c.left - pbox.left) / pbox.width, y: (c.top - pbox.top) / pbox.height, w: c.width / pbox.width, h: c.height / pbox.height })) : [];
+    props.onSelect({ text, range: buildPdfRange(Number(pg ?? left), rects), chapter: chapterFor(Number(pg ?? left)), x: r.left + r.width / 2, y: r.top, clear: () => sel.removeAllRanges() });
   }
 
   const touchX = useRef(0);
@@ -155,6 +170,7 @@ export const PdfView = forwardRef<ViewHandle, ViewProps>(function PdfView(props,
         <PageCanvas key={p} pdf={pdf} num={p} width={size.w / n - 16} height={size.h - 8} zoom={props.settings.size / 110} dark={dark}
           marked={bm === String(p)}
           onToggle={() => props.onToggleBookmark(String(p), `Pág. ${p}${chapterFor(p) ? ` · ${chapterFor(p)}` : ''}`, bm === String(p))}
+          highlights={props.highlights.filter((h) => isPdfRange(h.cfi_range) && parsePdfRange(h.cfi_range).page === p)}
           onReady={() => undefined} />
       ))}
     </div>

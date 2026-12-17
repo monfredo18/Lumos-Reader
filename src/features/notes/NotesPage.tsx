@@ -5,6 +5,7 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { useToast } from '@/components/ui/Toast';
 import { useLibrary } from '@/features/library/LibraryProvider';
 import { copyText, deleteHighlight, listHighlights, updateHighlight } from '@/features/reader/highlightsService';
+import { jumpTarget } from '@/features/reader/pdfRange';
 import type { Highlight } from '@/types';
 
 /** Lista, pesquisa e filtra grifos/notas. Só permite copiar o texto: não há exportação de arquivos. */
@@ -78,7 +79,7 @@ export default function NotesPage() {
                       onBlur={(e) => patch(h, { tags: e.target.value.split(',').map((t) => t.trim()).filter(Boolean) })}
                       className="min-h-[40px] w-full rounded-lg border border-border bg-bg px-2" />
                     <div className="flex flex-wrap gap-2">
-                      {book && <Link className="btn btn-primary min-h-[40px]" to={`/livro/${h.book_id}?pos=${encodeURIComponent(h.cfi_range.startsWith('pdf:') ? h.cfi_range.slice(4) : h.cfi_range)}`}>Ir ao trecho</Link>}
+                      {book && <Link className="btn btn-primary min-h-[40px]" to={`/livro/${h.book_id}?pos=${encodeURIComponent(jumpTarget(h.cfi_range))}`}>Ir ao trecho</Link>}
                       <button className="btn btn-ghost min-h-[40px]" onClick={() => void copyText(h.text).then((ok) => notify(ok ? 'Texto copiado.' : 'Não foi possível copiar.', ok ? 'info' : 'error'))}><Copy size={16} /> Copiar</button>
                       <button className="btn btn-ghost min-h-[40px]" onClick={() => { void deleteHighlight(h.id); setItems((l) => l.filter((x) => x.id !== h.id)); }}><Trash2 size={16} /> Excluir</button>
                     </div>

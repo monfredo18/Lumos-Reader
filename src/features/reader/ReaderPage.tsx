@@ -11,6 +11,7 @@ import { EpubView } from './EpubView';
 import { PdfView } from './PdfView';
 import { SelectionMenu } from './SelectionMenu';
 import { copyText, createHighlight, deleteHighlight, listHighlights, updateHighlight } from './highlightsService';
+import { jumpTarget } from './pdfRange';
 import { loadSettings, MARGIN_PX, saveSettings, SIZE_MAX, SIZE_MIN, type ReaderSettings } from './settings';
 import type { LocationInfo, SelectionInfo, TocItem, ViewHandle } from './types';
 
@@ -169,7 +170,7 @@ export default function ReaderPage() {
                     onBlur={(e) => { if (e.target.value !== (h.note ?? '')) { void updateHighlight(h.id, { note: e.target.value || null }); setHighlights((l) => l.map((x) => x.id === h.id ? { ...x, note: e.target.value || null } : x)); } }}
                     className="mt-2 w-full rounded-lg border border-border bg-bg p-2" />
                   <div className="mt-2 flex flex-wrap gap-2">
-                    <button className="btn btn-ghost min-h-[40px]" onClick={() => { view.current?.goTo(h.cfi_range.startsWith('pdf:') ? h.cfi_range.slice(4) : h.cfi_range); setPanel(null); }}>Ir ao trecho</button>
+                    <button className="btn btn-ghost min-h-[40px]" onClick={() => { view.current?.goTo(jumpTarget(h.cfi_range)); setPanel(null); }}>Ir ao trecho</button>
                     <button className="btn btn-ghost min-h-[40px]" onClick={() => void copyText(h.text).then((ok) => notify(ok ? 'Texto copiado.' : 'Não foi possível copiar.', ok ? 'info' : 'error'))}>Copiar</button>
                     <button className="btn btn-ghost min-h-[40px]" onClick={() => { void deleteHighlight(h.id); setHighlights((l) => l.filter((x) => x.id !== h.id)); }}>Excluir</button>
                   </div>
