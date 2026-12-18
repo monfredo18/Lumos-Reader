@@ -69,6 +69,7 @@ export default function ProfilePage() {
       <button className="btn btn-ghost w-full" onClick={() => void signOut().then(() => nav('/login'))}>
         <LogOut size={18} /> Sair
       </button>
+      <p className="text-center text-xs text-muted">Versão do app: build de {new Date(__BUILD_TIME__).toLocaleString('pt-BR')}</p>
     </div>
   );
 }

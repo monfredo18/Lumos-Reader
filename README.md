@@ -33,6 +33,18 @@ O workflow `.github/workflows/pages.yml` publica o app a cada push na `master`. 
 
 Para usar o Supabase no link publicado, cadastre `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` em **Settings > Secrets and variables > Actions**. Sem eles, o link roda em modo demo.
 
+### Atualizei o código mas o Docker mostra a versão antiga
+
+O Docker guarda a imagem antiga e o navegador guarda o app em cache (service worker). Para atualizar de verdade:
+
+1. Na pasta do projeto: `git pull`
+2. `docker compose down --rmi local`
+3. `docker compose build --no-cache`
+4. `docker compose up -d`
+5. No navegador, abra http://localhost:8080 e aperte **Ctrl + Shift + R**. Se ainda estiver antigo: F12 > Application > Service Workers > **Unregister**, e Storage > **Clear site data**, depois recarregue.
+
+Confira em **Perfil**: no rodapé aparece a data e hora do build que está rodando.
+
 ## Configurar o Supabase
 
 1. Crie um projeto em supabase.com e preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` no `.env`.
